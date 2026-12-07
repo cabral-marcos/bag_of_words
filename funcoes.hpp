@@ -7,3 +7,5 @@ void mostraResultado(char vocabulario[][500], int frequencia[][500], int totalPa
 void calcFrequenciaTotal(int matrizFrequencia[][500], int frequenciaTotal[], int totalPalavras, int totalDocumentos);
 int palavraMaisFrequente(int frequenciaTotal[], int totalPalavras);
 void mostraMaisFrequente(char vocabulario[][500], int frequenciaTotal[], int totalPalavras, int posicaoMaior);
+void mostraFrequencias(char vocabulario[][500], int frequenciaTotal[], float frequenciaRelativa[], int totalPalavras);
+void calcFrequenciaRelativa(int frequenciaTotal[], float frequenciaRelativa[], int totalPalavras, char vocabulario[][500]);

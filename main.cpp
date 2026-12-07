@@ -7,6 +7,7 @@ using namespace std;
 int main(){
 
     char documento[500], vocabulario[500][500];
+    float frequenciaRelativa[500] = {0};
     int totalPalavras = 0, totalDocumentos = 0, matrizFrequencia[500][500] = {0}, frequenciaTotal[500] = {0}, posicaoMaior;
     ifstream arquivo("documentos.txt");
     if (false == arquivo.is_open()){
@@ -24,8 +25,8 @@ int main(){
     calcFrequenciaTotal(matrizFrequencia, frequenciaTotal, totalPalavras, totalDocumentos);
     posicaoMaior = palavraMaisFrequente(frequenciaTotal, totalPalavras);
     mostraMaisFrequente(vocabulario, frequenciaTotal, totalPalavras, posicaoMaior);
-
+    calcFrequenciaRelativa(frequenciaTotal, frequenciaRelativa, totalPalavras, vocabulario);
+    mostraFrequencias(vocabulario, frequenciaTotal, frequenciaRelativa, totalPalavras);
 
     return 0;
-
 }

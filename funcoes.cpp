@@ -1,5 +1,6 @@
 # include <iostream>
 #include <cstring>
+#include <iomanip>
 #include "funcoes.hpp"
 
 using namespace std;
@@ -119,5 +120,23 @@ void mostraMaisFrequente(char vocabulario[][500], int frequenciaTotal[], int tot
         if(frequenciaTotal[i] == frequenciaTotal[posicaoMaior]){
             cout << vocabulario[i] << ": aparece " << frequenciaTotal[i] << " vezes." << endl;
         }
+    }
+}
+
+void mostraFrequencias(char vocabulario[][500], int frequenciaTotal[], float frequenciaRelativa[], int totalPalavras){
+    cout << "\nFREQUENCIAS ABSOLUTAS E RELATIVAS" << endl;
+    for(int i = 0; i < totalPalavras; i++){
+        cout << fixed << setprecision(2);
+        cout << vocabulario[i] << ": aparece " << frequenciaTotal[i] << " vezes (" << frequenciaRelativa[i] << "%)." << endl;
+    }
+}
+
+void calcFrequenciaRelativa(int frequenciaTotal[], float frequenciaRelativa[], int totalPalavras, char vocabulario[][500]){
+    int totalOcorrencias = 0;
+    for(int i = 0; i < totalPalavras; i++){
+        totalOcorrencias += frequenciaTotal[i];
+    }
+    for(int i = 0; i < totalPalavras; i++){
+        frequenciaRelativa[i] = frequenciaTotal[i] * 100.0 / totalOcorrencias;
     }
 }
