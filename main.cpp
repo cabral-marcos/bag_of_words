@@ -7,7 +7,7 @@ using namespace std;
 int main(){
 
     char documento[500], vocabulario[500][500];
-    int totalPalavras = 0, totalDocumentos = 0, matrizFrequencia[500][500] = {0};
+    int totalPalavras = 0, totalDocumentos = 0, matrizFrequencia[500][500] = {0}, frequenciaTotal[500] = {0}, posicaoMaior;
     ifstream arquivo("documentos.txt");
     if (false == arquivo.is_open()){
         cout << "O arquivo de texto nao pode ser aberto" << endl;
@@ -21,6 +21,9 @@ int main(){
     }
     arquivo.close();
     mostraResultado(vocabulario, matrizFrequencia, totalPalavras, totalDocumentos);
+    calcFrequenciaTotal(matrizFrequencia, frequenciaTotal, totalPalavras, totalDocumentos);
+    posicaoMaior = palavraMaisFrequente(frequenciaTotal, totalPalavras);
+    mostraMaisFrequente(vocabulario, frequenciaTotal, totalPalavras, posicaoMaior);
 
 
     return 0;

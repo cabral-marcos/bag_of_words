@@ -74,12 +74,14 @@ int processaDocumento(char documento[], int indicedocumento, char vocabulario[][
 
 void mostraResultado(char vocabulario[][500], int matrizFrequencia[][500], int totalPalavras, int totaldocumentos){
 cout << "VOCABULARIO" << endl;
+cout << endl; 
 for(int i = 0; i< totalPalavras; i++ ){
     cout << vocabulario[i];
     cout << endl; 
 }
 
-cout << "MATRIZ DE FREQUENCIAS" << endl;
+cout << "\nMATRIZ DE FREQUENCIAS" << endl;
+cout << endl; 
 for(int i = 0; i < totaldocumentos; i++){
     cout << "Documento " << i + 1 << ": ";
     for(int j = 0; j < totalPalavras; j++){
@@ -94,10 +96,8 @@ void calcFrequenciaTotal(int matrizFrequencia[][500], int frequenciaTotal[], int
         frequenciaTotal[j] = 0;
         for(int i = 0; i < totalDocumentos; i++){
             frequenciaTotal[j] += matrizFrequencia[i][j];
+        }
     }
-    }
-    
-
 }
 
 int palavraMaisFrequente(int frequenciaTotal[], int totalPalavras){
@@ -108,4 +108,16 @@ int palavraMaisFrequente(int frequenciaTotal[], int totalPalavras){
         }
     }
     return posicaoMaior;
+}
+
+void mostraMaisFrequente(char vocabulario[][500], int frequenciaTotal[], int totalPalavras, int posicaoMaior){
+
+    cout << "\nPALAVRAS MAIS FREQUENTES" << endl;
+    cout << endl;
+
+    for(int i = 0; i < totalPalavras; i++){
+        if(frequenciaTotal[i] == frequenciaTotal[posicaoMaior]){
+            cout << vocabulario[i] << ": aparece " << frequenciaTotal[i] << " vezes." << endl;
+        }
+    }
 }
