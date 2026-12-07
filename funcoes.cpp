@@ -25,7 +25,7 @@ void removePontos(char documento[]){
     documento[j] = '\0';
 }
 
-int buscaPalavra(char palavra[],char vocabulario[][500], int totalPalavras){
+int buscaPalavra(char palavra[],char vocabulario[][TAM_PALAV], int totalPalavras){
     for(int i = 0; i < totalPalavras; i++){
         if(!(strcmp(palavra, vocabulario[i]))){
             return i;
@@ -34,10 +34,10 @@ int buscaPalavra(char palavra[],char vocabulario[][500], int totalPalavras){
     return -1;
 } 
 
-int registraPalavra(char palavra[], int indicedocumento, char vocabulario[][500], int totalPalavras, int matrizFrequencia[][500]){
+int registraPalavra(char palavra[], int indicedocumento, char vocabulario[][TAM_PALAV], int totalPalavras, int matrizFrequencia[][MAX_PALAV]){
 int posicao = buscaPalavra(palavra, vocabulario, totalPalavras);
             if(posicao == -1){
-                if(totalPalavras < 500){
+                if(totalPalavras < MAX_PALAV){
                     strcpy(vocabulario[totalPalavras], palavra);
                     matrizFrequencia[indicedocumento][totalPalavras] = 1;
                     totalPalavras++;
@@ -52,8 +52,8 @@ int posicao = buscaPalavra(palavra, vocabulario, totalPalavras);
             return totalPalavras; 
 }
 
-int processaDocumento(char documento[], int indicedocumento, char vocabulario[][500], int matrizFrequencia[][500], int totalPalavras){
-    char palavraAtual[500];
+int processaDocumento(char documento[], int indicedocumento, char vocabulario[][TAM_PALAV], int matrizFrequencia[][MAX_PALAV], int totalPalavras){
+    char palavraAtual[TAM_PALAV];
     int j = 0;
     for(int i = 0; documento[i] != '\0' ; i++){
         if(documento[i] != 32){
@@ -73,7 +73,7 @@ int processaDocumento(char documento[], int indicedocumento, char vocabulario[][
     return totalPalavras;
 }
 
-void mostraResultado(char vocabulario[][500], int matrizFrequencia[][500], int totalPalavras, int totaldocumentos){
+void mostraResultado(char vocabulario[][TAM_PALAV], int matrizFrequencia[][MAX_PALAV], int totalPalavras, int totaldocumentos){
 cout << "VOCABULARIO" << endl;
 cout << endl; 
 for(int i = 0; i< totalPalavras; i++ ){
@@ -92,7 +92,7 @@ for(int i = 0; i < totaldocumentos; i++){
 }
 }
 
-void calcFrequenciaTotal(int matrizFrequencia[][500], int frequenciaTotal[], int totalPalavras, int totalDocumentos){
+void calcFrequenciaTotal(int matrizFrequencia[][MAX_PALAV], int frequenciaTotal[], int totalPalavras, int totalDocumentos){
     for(int j = 0; j < totalPalavras ; j++ ){
         frequenciaTotal[j] = 0;
         for(int i = 0; i < totalDocumentos; i++){
@@ -111,7 +111,7 @@ int palavraMaisFrequente(int frequenciaTotal[], int totalPalavras){
     return posicaoMaior;
 }
 
-void mostraMaisFrequente(char vocabulario[][500], int frequenciaTotal[], int totalPalavras, int posicaoMaior){
+void mostraMaisFrequente(char vocabulario[][TAM_PALAV], int frequenciaTotal[], int totalPalavras, int posicaoMaior){
 
     cout << "\nPALAVRAS MAIS FREQUENTES" << endl;
     cout << endl;
@@ -123,7 +123,7 @@ void mostraMaisFrequente(char vocabulario[][500], int frequenciaTotal[], int tot
     }
 }
 
-void mostraFrequencias(char vocabulario[][500], int frequenciaTotal[], float frequenciaRelativa[], int totalPalavras){
+void mostraFrequencias(char vocabulario[][TAM_PALAV], int frequenciaTotal[], float frequenciaRelativa[], int totalPalavras){
     cout << "\nFREQUENCIAS ABSOLUTAS E RELATIVAS" << endl;
     for(int i = 0; i < totalPalavras; i++){
         cout << fixed << setprecision(2);
@@ -131,7 +131,7 @@ void mostraFrequencias(char vocabulario[][500], int frequenciaTotal[], float fre
     }
 }
 
-void calcFrequenciaRelativa(int frequenciaTotal[], float frequenciaRelativa[], int totalPalavras, char vocabulario[][500]){
+void calcFrequenciaRelativa(int frequenciaTotal[], float frequenciaRelativa[], int totalPalavras){
     int totalOcorrencias = 0;
     for(int i = 0; i < totalPalavras; i++){
         totalOcorrencias += frequenciaTotal[i];

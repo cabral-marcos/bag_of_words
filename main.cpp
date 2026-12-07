@@ -6,15 +6,15 @@ using namespace std;
 
 int main(){
 
-    char documento[500], vocabulario[500][500];
-    float frequenciaRelativa[500] = {0};
-    int totalPalavras = 0, totalDocumentos = 0, matrizFrequencia[500][500] = {0}, frequenciaTotal[500] = {0}, posicaoMaior;
+    char documento[TAM_DOC], vocabulario[MAX_PALAV][TAM_PALAV];
+    float frequenciaRelativa[MAX_PALAV] = {0};
+    int totalPalavras = 0, totalDocumentos = 0, matrizFrequencia[MAX_DOCS][MAX_PALAV] = {0}, frequenciaTotal[MAX_PALAV] = {0}, posicaoMaior;
     ifstream arquivo("documentos.txt");
     if (false == arquivo.is_open()){
         cout << "O arquivo de texto nao pode ser aberto" << endl;
         return 1;
     }
-    while(arquivo.getline(documento, 500) && totalDocumentos < 500){
+    while(arquivo.getline(documento, MAX_DOCS) && totalDocumentos < TAM_DOC){
         converteMaiusculas(documento);
         removePontos(documento);
         totalPalavras = processaDocumento(documento, totalDocumentos, vocabulario, matrizFrequencia, totalPalavras);
@@ -29,7 +29,7 @@ int main(){
     calcFrequenciaTotal(matrizFrequencia, frequenciaTotal, totalPalavras, totalDocumentos);
     posicaoMaior = palavraMaisFrequente(frequenciaTotal, totalPalavras);
     mostraMaisFrequente(vocabulario, frequenciaTotal, totalPalavras, posicaoMaior);
-    calcFrequenciaRelativa(frequenciaTotal, frequenciaRelativa, totalPalavras, vocabulario);
+    calcFrequenciaRelativa(frequenciaTotal, frequenciaRelativa, totalPalavras);
     mostraFrequencias(vocabulario, frequenciaTotal, frequenciaRelativa, totalPalavras);
 
     return 0;
