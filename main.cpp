@@ -21,6 +21,10 @@ int main(){
         totalDocumentos+=1;
     }
     arquivo.close();
+    if(totalPalavras == 0){
+    cout << "Nenhuma palavra valida foi encontrada nos documentos." << endl;
+    return 1;
+}
     mostraResultado(vocabulario, matrizFrequencia, totalPalavras, totalDocumentos);
     calcFrequenciaTotal(matrizFrequencia, frequenciaTotal, totalPalavras, totalDocumentos);
     posicaoMaior = palavraMaisFrequente(frequenciaTotal, totalPalavras);
