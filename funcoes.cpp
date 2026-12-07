@@ -99,3 +99,13 @@ void calcFrequenciaTotal(int matrizFrequencia[][500], int frequenciaTotal[], int
     
 
 }
+
+int palavraMaisFrequente(int frequenciaTotal[], int totalPalavras){
+    int posicaoMaior = 0;
+    for (int i = 1; i < totalPalavras; i++){
+        if (frequenciaTotal[i] > frequenciaTotal[posicaoMaior]){
+            posicaoMaior = i;
+        }
+    }
+    return posicaoMaior;
+}
